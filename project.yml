@@ -1,0 +1,52 @@
+---
+:project:
+  :use_exceptions: FALSE
+  :use_test_preprocessor: TRUE
+  :use_auxiliary_dependencies: TRUE
+  :build_root: build
+  :release_build: TRUE
+  :test_file_prefix: test_
+  :which_ceedling: gem
+  :default_tasks:
+    - test:all
+
+:paths:
+  :test:
+    - +:test/**
+    - -:test/support
+  :source:
+    - src/**
+  :include:
+    - include/**
+  :support:
+    - test/support
+
+:extension:
+  :source: .cpp
+  :header: .hpp
+  :test: .cpp
+
+:tools:
+  :test_compiler:
+    :executable: g++
+    :name: default_test_compiler
+    :arguments:
+      - -I"$": COLLECTION_PATHS_TEST_SUPPORT_SOURCE_INCLUDE_VENDOR
+      - -I"$": COLLECTION_PATHS_TEST_TOOLCHAIN_INCLUDE
+      - -D$: COLLECTION_DEFINES_TEST_AND_VENDOR
+      - -c "${1}"
+      - -o "${2}"
+      - -std=c++14
+  :test_linker:
+    :executable: g++
+    :name: default_test_linker
+    :arguments:
+      - "${1}"
+      - -o "${2}"
+      - -std=c++14
+
+:flags:
+  :test:
+    :compile:
+      :*:
+        - -std=c++14
